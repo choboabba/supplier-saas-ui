@@ -1,6 +1,10 @@
 "use client";
 
+<<<<<<< HEAD
 import React, { useEffect, useMemo, useState } from "react";
+=======
+import React, { useMemo, useState } from "react";
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
 import {
   ResponsiveContainer,
   BarChart,
@@ -131,12 +135,21 @@ function formatKRW(n: number) {
 
 function Badge({ text, tone }: { text: string; tone: "gray" | "blue" | "amber" | "violet" | "emerald" | "rose" }) {
   const m: Record<typeof tone, string> = {
+<<<<<<< HEAD
     gray: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
     blue: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-200",
     amber: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
     violet: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-200",
     emerald: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200",
     rose: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200",
+=======
+    gray: "bg-slate-100 text-slate-700",
+    blue: "bg-blue-100 text-blue-700",
+    amber: "bg-amber-100 text-amber-800",
+    violet: "bg-violet-100 text-violet-700",
+    emerald: "bg-emerald-100 text-emerald-700",
+    rose: "bg-rose-100 text-rose-700",
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
   };
   return <span className={clsx("text-xs px-2 py-1 rounded-full", m[tone])}>{text}</span>;
 }
@@ -190,10 +203,17 @@ function eventTone(t: CalendarEventType): BadgeProps["tone"] {
 
 function KpiCard({ title, value, sub }: { title: string; value: string; sub: string }) {
   return (
+<<<<<<< HEAD
     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
       <div className="text-sm text-slate-500 dark:text-slate-400">{title}</div>
       <div className="mt-2 text-2xl font-semibold">{value}</div>
       <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{sub}</div>
+=======
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="text-sm text-slate-500">{title}</div>
+      <div className="mt-2 text-2xl font-semibold">{value}</div>
+      <div className="mt-1 text-xs text-slate-500">{sub}</div>
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
     </div>
   );
 }
@@ -201,12 +221,21 @@ function KpiCard({ title, value, sub }: { title: string; value: string; sub: str
 function SectionShell({ title, desc, right, children }: { title: string; desc: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="mt-6">
+<<<<<<< HEAD
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="text-xl font-semibold">{title}</div>
           <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">{desc}</div>
         </div>
         <div className="w-full sm:w-auto">{right}</div>
+=======
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="text-xl font-semibold">{title}</div>
+          <div className="mt-1 text-sm text-slate-500">{desc}</div>
+        </div>
+        {right}
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
       </div>
       <div className="mt-6">{children}</div>
     </div>
@@ -225,6 +254,7 @@ function getMonthLabel(year: number, month1: number) {
   return `${year}년 ${month1}월`;
 }
 
+<<<<<<< HEAD
 type ThemeMode = "light" | "dark";
 
 const STORAGE_KEYS = {
@@ -250,12 +280,17 @@ function setStored<T>(key: string, value: T) {
   } catch {}
 }
 
+=======
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
 /** -----------------------------
  * Main Page
  * ------------------------------ */
 export default function SupplierSaaS() {
+<<<<<<< HEAD
   const [theme, setTheme] = useState<ThemeMode>(() => getStored<ThemeMode>(STORAGE_KEYS.theme, "light"));
   const [prefsReady, setPrefsReady] = useState(false);
+=======
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
   const [activeNav, setActiveNav] = useState<NavKey>("대시보드");
 
   const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
@@ -271,6 +306,7 @@ export default function SupplierSaaS() {
 
   const [selectedMonth, setSelectedMonth] = useState({ year: 2026, month: 3 });
 
+<<<<<<< HEAD
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
@@ -306,6 +342,8 @@ export default function SupplierSaaS() {
     setStored(STORAGE_KEYS.selectedMonth, selectedMonth);
   }, [selectedMonth, prefsReady]);
 
+=======
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
   /** KPI */
   const kpis = useMemo(() => {
     const totalInventory = inventory.length;
@@ -424,6 +462,7 @@ export default function SupplierSaaS() {
   }
 
   return (
+<<<<<<< HEAD
     <div className={clsx("min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100", theme === "dark" && "dark")}>
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
@@ -432,15 +471,32 @@ export default function SupplierSaaS() {
           <div className="mt-1 text-xs text-slate-500">사업자용 대여 운영 대시보드 (UI 데모)</div>
 
           <nav className="mt-4 flex gap-1 overflow-x-auto pb-1 lg:mt-6 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+=======
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="flex">
+        {/* Sidebar */}
+        <aside className="w-72 min-h-screen bg-white border-r border-slate-200 p-5">
+          <div className="text-lg font-bold tracking-tight">Supplier SaaS</div>
+          <div className="mt-1 text-xs text-slate-500">사업자용 대여 운영 대시보드 (UI 데모)</div>
+
+          <nav className="mt-6 space-y-1">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             {(["대시보드","재고 관리","예약 관리","세척 기록","일정 캘린더","매출 리포트"] as NavKey[]).map((label) => (
               <button
                 key={label}
                 onClick={() => setActiveNav(label)}
                 className={clsx(
+<<<<<<< HEAD
                   "shrink-0 rounded-lg px-3 py-2 text-left text-sm transition lg:w-full",
                   activeNav === label
                     ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
                     : "hover:bg-slate-100 text-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+=======
+                  "w-full text-left px-3 py-2 rounded-lg text-sm transition",
+                  activeNav === label
+                    ? "bg-slate-900 text-white"
+                    : "hover:bg-slate-100 text-slate-700"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                 )}
               >
                 {label}
@@ -448,7 +504,11 @@ export default function SupplierSaaS() {
             ))}
           </nav>
 
+<<<<<<< HEAD
           <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+=======
+          <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             <div className="text-xs text-slate-500">현재 사업자</div>
             <div className="mt-1 font-semibold">서울-강남 렌탈</div>
             <div className="mt-2 text-xs text-slate-600">
@@ -456,13 +516,21 @@ export default function SupplierSaaS() {
             </div>
           </div>
 
+<<<<<<< HEAD
           <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+=======
+          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             <div className="text-xs text-slate-500">선택 상품(코드)</div>
             <div className="mt-2">
               <select
                 value={selectedItemCode}
                 onChange={(e) => setSelectedItemCode(e.target.value)}
+<<<<<<< HEAD
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
               >
                 {inventory.map((x) => (
                   <option key={x.itemCode} value={x.itemCode}>
@@ -473,7 +541,11 @@ export default function SupplierSaaS() {
             </div>
 
             {selectedItem && (
+<<<<<<< HEAD
               <div className="mt-3 text-xs text-slate-600 space-y-1 dark:text-slate-300">
+=======
+              <div className="mt-3 text-xs text-slate-600 space-y-1">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                 <div>카테고리: {selectedItem.category}</div>
                 <div>지역: {selectedItem.region}</div>
                 <div className="flex items-center gap-2">
@@ -486,13 +558,20 @@ export default function SupplierSaaS() {
         </aside>
 
         {/* Main */}
+<<<<<<< HEAD
         <main className="flex-1 p-4 sm:p-6">
           {/* Top bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+=======
+        <main className="flex-1 p-6">
+          {/* Top bar */}
+          <div className="flex items-center justify-between">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             <div>
               <div className="text-xl font-semibold">{activeNav}</div>
               <div className="text-sm text-slate-500 mt-1">서울 · 경기 · 충남 · 제주 운영을 한 화면에서</div>
             </div>
+<<<<<<< HEAD
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
@@ -504,6 +583,13 @@ export default function SupplierSaaS() {
                 알림
               </button>
               <button className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+=======
+            <div className="flex items-center gap-2">
+              <button className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50">
+                알림
+              </button>
+              <button className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                 새 예약 등록
               </button>
             </div>
@@ -512,7 +598,11 @@ export default function SupplierSaaS() {
           {/* Content */}
           {renderContent()}
 
+<<<<<<< HEAD
           <div className="mt-10 text-xs text-slate-500 dark:text-slate-400">
+=======
+          <div className="mt-10 text-xs text-slate-500">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             다음 단계(백엔드): Firebase Auth + Firestore 연결, 이후 결제/정산/파트너 연동으로 확장 가능
           </div>
         </main>
@@ -562,7 +652,11 @@ function DashboardSection({
         <KpiCard title="이번달 거래액" value={`₩${formatKRW(kpis.monthlySales)}`} sub="데모" />
       </div>
 
+<<<<<<< HEAD
       <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
+=======
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="font-semibold">재고 상태 요약</div>
           <div className="mt-3 space-y-2 text-sm">
@@ -648,17 +742,29 @@ function InventorySection({
       title="재고 관리"
       desc="상품 코드 단위로 상태를 관리합니다. (회수 중 / 회수 완료 / 세척 대기 중 포함)"
       right={
+<<<<<<< HEAD
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+=======
+        <div className="flex items-center gap-2">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="상품코드 또는 상품명 검색"
+<<<<<<< HEAD
             className="w-full sm:w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           />
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value as any)}
+<<<<<<< HEAD
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           >
             <option value="">지역(전체)</option>
             <option value="서울">서울</option>
@@ -669,7 +775,11 @@ function InventorySection({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
+<<<<<<< HEAD
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           >
             <option value="">상태(전체)</option>
             <option value="가용">가용</option>
@@ -682,17 +792,28 @@ function InventorySection({
         </div>
       }
     >
+<<<<<<< HEAD
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {/* List */}
         <div className="xl:col-span-2 rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-700 dark:bg-slate-900">
           <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between dark:border-slate-700">
+=======
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* List */}
+        <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             <div className="font-semibold">재고 목록</div>
             <div className="text-sm text-slate-500">총 {filtered.length}개</div>
           </div>
 
           <div className="overflow-auto">
             <table className="w-full text-sm">
+<<<<<<< HEAD
               <thead className="text-xs text-slate-500 bg-slate-50 dark:bg-slate-800/70 dark:text-slate-400">
+=======
+              <thead className="text-xs text-slate-500 bg-slate-50">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                 <tr>
                   <th className="text-left px-4 py-2">상품코드</th>
                   <th className="text-left px-4 py-2">카테고리</th>
@@ -707,8 +828,13 @@ function InventorySection({
                   <tr
                     key={x.itemCode}
                     className={clsx(
+<<<<<<< HEAD
                       "border-t border-slate-100 hover:bg-slate-50 cursor-pointer dark:border-slate-800 dark:hover:bg-slate-800/60",
                       x.itemCode === selectedItemCode && "bg-slate-50 dark:bg-slate-800/60"
+=======
+                      "border-t border-slate-100 hover:bg-slate-50 cursor-pointer",
+                      x.itemCode === selectedItemCode && "bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                     )}
                     onClick={() => setSelectedItemCode(x.itemCode)}
                   >
@@ -719,7 +845,11 @@ function InventorySection({
                     <td className="px-4 py-2">
                       <Badge text={x.status} tone={statusToneInventory(x.status)} />
                     </td>
+<<<<<<< HEAD
                     <td className="px-4 py-2 text-slate-500 dark:text-slate-400">{x.updatedAt}</td>
+=======
+                    <td className="px-4 py-2 text-slate-500">{x.updatedAt}</td>
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                   </tr>
                 ))}
               </tbody>
@@ -728,7 +858,11 @@ function InventorySection({
         </div>
 
         {/* Detail */}
+<<<<<<< HEAD
         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+=======
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           <div className="font-semibold">상품 상세</div>
           {!selected ? (
             <div className="mt-3 text-sm text-slate-500">선택된 상품이 없습니다.</div>
@@ -763,7 +897,11 @@ function InventorySection({
                   <select
                     value={selected.status}
                     onChange={(e) => onUpdateStatus(selected.itemCode, e.target.value as InventoryStatus)}
+<<<<<<< HEAD
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                   >
                     <option value="가용">가용</option>
                     <option value="대여중">대여중</option>
@@ -782,25 +920,41 @@ function InventorySection({
                   <div className="text-slate-500 mb-1">빠른 상태 변경</div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
+<<<<<<< HEAD
                       className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                       onClick={() => onUpdateStatus(selected.itemCode, "회수 중")}
                     >
                       회수 중
                     </button>
                     <button
+<<<<<<< HEAD
                       className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                       onClick={() => onUpdateStatus(selected.itemCode, "회수 완료")}
                     >
                       회수 완료
                     </button>
                     <button
+<<<<<<< HEAD
                       className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                       onClick={() => onUpdateStatus(selected.itemCode, "세척 대기 중")}
                     >
                       세척 대기 중
                     </button>
                     <button
+<<<<<<< HEAD
                       className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+=======
+                      className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                       onClick={() => onUpdateStatus(selected.itemCode, "가용")}
                     >
                       가용 전환
@@ -856,17 +1010,29 @@ function ReservationSection({
       title="예약 관리"
       desc="예약 상태 변경 및 상품코드 기준 추적"
       right={
+<<<<<<< HEAD
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+=======
+        <div className="flex items-center gap-2">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="고객명/상품코드/상품명 검색"
+<<<<<<< HEAD
             className="w-full sm:w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           />
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value as any)}
+<<<<<<< HEAD
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           >
             <option value="">지역(전체)</option>
             <option value="서울">서울</option>
@@ -877,7 +1043,11 @@ function ReservationSection({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
+<<<<<<< HEAD
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           >
             <option value="">상태(전체)</option>
             <option value="요청">요청</option>
@@ -890,7 +1060,11 @@ function ReservationSection({
         </div>
       }
     >
+<<<<<<< HEAD
       <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-700 dark:bg-slate-900">
+=======
+      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
         <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
           <div className="font-semibold">예약 목록</div>
           <div className="text-sm text-slate-500">총 {filtered.length}건</div>
@@ -914,7 +1088,11 @@ function ReservationSection({
               {filtered.map((r) => {
                 const invS = inventoryStatusByItemCode(r.itemCode);
                 return (
+<<<<<<< HEAD
                   <tr key={r.id} className="border-t border-slate-100 dark:border-slate-800">
+=======
+                  <tr key={r.id} className="border-t border-slate-100">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                     <td className="px-4 py-2">
                       <div className="font-medium">{r.customerName}</div>
                       <div className="text-xs text-slate-500">연락처 끝4자리 {r.phoneLast4}</div>
@@ -939,7 +1117,11 @@ function ReservationSection({
                       <select
                         value={r.status}
                         onChange={(e) => onUpdateReservationStatus(r.id, e.target.value as ReservationStatus)}
+<<<<<<< HEAD
                         className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+=======
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                       >
                         <option value="요청">요청</option>
                         <option value="확정">확정</option>
@@ -1002,15 +1184,26 @@ function WashSection({
       title="세척 기록"
       desc="상품코드 기준 세척 이력과 현재 재고 상태를 함께 확인합니다."
       right={
+<<<<<<< HEAD
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+=======
+        <div className="flex items-center gap-2">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="상품코드/상품명 검색"
+<<<<<<< HEAD
             className="w-full sm:w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
           <button
             className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+=======
+            className="w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+          />
+          <button
+            className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={onMarkWashQueued}
             disabled={!selectedItem}
           >
@@ -1019,7 +1212,11 @@ function WashSection({
         </div>
       }
     >
+<<<<<<< HEAD
       <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-700 dark:bg-slate-900">
+=======
+      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
         <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
           <div className="font-semibold">세척 이력</div>
           <div className="text-sm text-slate-500">총 {rows.length}건</div>
@@ -1041,7 +1238,11 @@ function WashSection({
             </thead>
             <tbody>
               {rows.map((x) => (
+<<<<<<< HEAD
                 <tr key={x.id} className="border-t border-slate-100 dark:border-slate-800">
+=======
+                <tr key={x.id} className="border-t border-slate-100">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                   <td className="px-4 py-2 font-medium">{x.itemCode}</td>
                   <td className="px-4 py-2">{x.name}</td>
                   <td className="px-4 py-2">{x.category}</td>
@@ -1097,9 +1298,15 @@ function CalendarSection({
       title="일정 캘린더"
       desc="배송/회수/세척 일정을 날짜별로 확인합니다. (선택 상품코드로 빠른 추가 가능)"
       right={
+<<<<<<< HEAD
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+        <div className="flex items-center gap-2">
+          <button
+            className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={() => {
               const m = selectedMonth.month === 1 ? 12 : selectedMonth.month - 1;
               const y = selectedMonth.month === 1 ? selectedMonth.year - 1 : selectedMonth.year;
@@ -1108,9 +1315,15 @@ function CalendarSection({
           >
             이전
           </button>
+<<<<<<< HEAD
           <div className="text-sm text-slate-700 dark:text-slate-200">{getMonthLabel(selectedMonth.year, selectedMonth.month)}</div>
           <button
             className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+          <div className="text-sm text-slate-700">{getMonthLabel(selectedMonth.year, selectedMonth.month)}</div>
+          <button
+            className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={() => {
               const m = selectedMonth.month === 12 ? 1 : selectedMonth.month + 1;
               const y = selectedMonth.month === 12 ? selectedMonth.year + 1 : selectedMonth.year;
@@ -1120,24 +1333,39 @@ function CalendarSection({
             다음
           </button>
 
+<<<<<<< HEAD
           <div className="w-px h-8 bg-slate-200 mx-1 dark:bg-slate-700" />
 
           <button
             className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+=======
+          <div className="w-px h-8 bg-slate-200 mx-1" />
+
+          <button
+            className="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 disabled:opacity-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={() => onQuickAdd("배송")}
             disabled={!selectedItem}
           >
             배송 추가
           </button>
           <button
+<<<<<<< HEAD
             className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+            className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 disabled:opacity-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={() => onQuickAdd("회수")}
             disabled={!selectedItem}
           >
             회수 추가
           </button>
           <button
+<<<<<<< HEAD
             className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+=======
+            className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50 disabled:opacity-50"
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
             onClick={() => onQuickAdd("세척")}
             disabled={!selectedItem}
           >
@@ -1146,8 +1374,13 @@ function CalendarSection({
         </div>
       }
     >
+<<<<<<< HEAD
       <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
         <div className="hidden grid-cols-7 gap-2 text-xs text-slate-500 dark:text-slate-400 lg:grid">
+=======
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="grid grid-cols-7 gap-2 text-xs text-slate-500">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           {["일", "월", "화", "수", "목", "금", "토"].map((d) => (
             <div key={d} className="px-1 py-1 text-center">
               {d}
@@ -1155,11 +1388,16 @@ function CalendarSection({
           ))}
         </div>
 
+<<<<<<< HEAD
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+=======
+        <div className="mt-2 grid grid-cols-7 gap-2">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
           {monthDates.map((date) => {
             const day = Number(date.slice(-2));
             const evs = eventsByDate.get(date) ?? [];
             return (
+<<<<<<< HEAD
               <div key={date} className="min-h-24 rounded-xl border border-slate-200 p-2 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50">
                 <div className="text-xs text-slate-700 font-medium dark:text-slate-200">{day}</div>
                 <div className="mt-2 space-y-1">
@@ -1170,6 +1408,18 @@ function CalendarSection({
                         <div className="text-[11px] text-slate-500 dark:text-slate-400">{e.region ?? "-"}</div>
                       </div>
                       <div className="mt-1 text-[11px] text-slate-700 dark:text-slate-200">
+=======
+              <div key={date} className="min-h-24 rounded-xl border border-slate-200 p-2 bg-slate-50">
+                <div className="text-xs text-slate-700 font-medium">{day}</div>
+                <div className="mt-2 space-y-1">
+                  {evs.slice(0, 3).map((e) => (
+                    <div key={e.id} className="rounded-lg border border-slate-200 bg-white px-2 py-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge text={e.type} tone={eventTone(e.type)} />
+                        <div className="text-[11px] text-slate-500">{e.region ?? "-"}</div>
+                      </div>
+                      <div className="mt-1 text-[11px] text-slate-700">
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
                         {e.itemCode ? e.itemCode : "일반"} {e.memo ? `· ${e.memo}` : ""}
                       </div>
                     </div>
@@ -1222,4 +1472,8 @@ function SalesSection() {
       </div>
     </SectionShell>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> e1cef0856bf1bd9671b583eb1384bc057af2473f
